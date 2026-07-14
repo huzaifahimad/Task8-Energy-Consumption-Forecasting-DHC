@@ -52,8 +52,14 @@ directly, while ARIMA only sees the raw autocorrelation structure.
 ## Files
 - `Task8_Energy_Forecasting.ipynb` — full executed notebook
 - `app.py` — interactive Streamlit dashboard (historical explorer + live forecasting)
-- `household_power_consumption.csv` — dataset
 - `eda_timeseries.png`, `model_comparison.png`, `actual_vs_forecast.png`
+
+> Note: the full dataset `household_power_consumption.csv` is large (>100MB)
+> and was removed from the repository to allow pushes to GitHub (files larger
+> than 100MB are rejected). The repo instead includes a helper script
+>`download_dataset.py` which downloads and prepares the dataset locally
+from the UCI Machine Learning Repository. Run `python download_dataset.py`
+from the project root to fetch and prepare `household_power_consumption.csv`.
 
 ## How to Run
 
@@ -74,3 +80,18 @@ Three tabs: a historical usage explorer with a date-range slider, a static
 model comparison view (the notebook's ARIMA/Prophet/XGBoost results), and a
 live tab where you can pick a forecast horizon and get a real, freshly
 trained XGBoost forecast against the most recent held-out hours.
+
+## Download datasets
+
+Large dataset files are hosted externally to keep this repository small.
+Use the links below to download the datasets referenced in this project:
+
+- Household power consumption (CSV, full dataset):
+   https://drive.google.com/file/d/1pZthsX_v_rzBulSrTVsYBqph9Iz8RxbZ/view?usp=sharing
+- Alternative/processed dataset (CSV):
+   https://drive.google.com/file/d/1TPfRG7leUnPJXmKgw3bsL4iK3cyvzPJ5/view?usp=sharing
+
+After downloading, place the `household_power_consumption.csv` file in the
+project root (next to `app.py`). Then you can run the notebook or the
+Streamlit app locally. If you prefer, run `python download_dataset.py` to
+fetch and prepare the dataset automatically.
